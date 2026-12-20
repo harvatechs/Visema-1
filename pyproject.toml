@@ -1,0 +1,49 @@
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "visema-1"
+version = "1.0.0"
+description = "Visema-1 open-source visual speech recognition, decoding, evaluation, and adaptation"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+authors = [{name = "Asimov Super Intelligence Lab", email = "helloharva@zohomail.in"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["visual-speech-recognition", "lip-reading", "conformer", "ctc", "pytorch"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "torch==2.8.0",
+    "numpy==1.26.4",
+    "av==18.1.1",
+    "opencv-contrib-python==4.11.0.86",
+    "mediapipe==0.10.21",
+    "sentencepiece==0.2.3",
+    "safetensors==0.8.0",
+]
+
+[project.scripts]
+visema = "visema.cli:main"
+visema-dataset = "visema.dataset:main"
+
+[tool.uv.build-backend]
+module-name = "visema"
+source-include = [
+    "tests/*.py",
+    "tools/*.py",
+    "docs/*.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "ETHICS.md",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "requirements-lock.txt",
+]

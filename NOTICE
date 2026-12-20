@@ -1,0 +1,74 @@
+Visema-1
+Copyright (c) 2026 Asimov Super Intelligence Lab (helloharva@zohomail.in)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+================================================================================
+Third-Party Software & Architectural Attributions
+================================================================================
+
+1. ESPnet (End-to-End Speech Processing Toolkit)
+   Copyright (c) 2017-2026 ESPnet Developers (Shinji Watanabe et al.)
+   License: Apache License, Version 2.0
+   URL: https://github.com/espnet/espnet
+
+   Modules under `src/visema/nn/` (Conformer encoder, Transformer decoder,
+   multi-head attention, positional encoding, CTC loss and prefix scorer,
+   label smoothing loss, masks, BeamSearch, BatchBeamSearch, and scorer
+   interfaces) are adapted from or follow the ESPnet architecture and
+   algorithms (e.g., Watanabe et al., "Hybrid CTC/Attention Architecture
+   for End-to-End Speech Recognition", IEEE J. Sel. Top. Signal Process., 2017).
+
+2. Auto-AVSR (Visual Speech Recognition)
+   Copyright (c) 2023 Pingchuan Ma et al., Imperial College London
+   URL: https://github.com/mpc001/auto_avsr
+
+   The 3D/2D ResNet visual frontend (`src/visema/nn/backend/frontend/`),
+   Conformer-ASR wrapper (`src/visema/nn/backend/conformer_asr.py`), and
+   video normalization conventions (88x88 grayscale, mean=0.421, std=0.165)
+   reflect the Auto-AVSR / Visual Speech Recognition pipeline lineage.
+   Please verify upstream repository licensing terms before downstream
+   commercial redistribution of derived assets.
+
+3. Separately Distributed Runtime Assets (Not Bundled in Source Tree)
+   The following external runtime assets are documented in `docs/assets.md`
+   and kept outside this repository:
+   - `Visema-1.safetensors`: Model checkpoint weights. Before publishing or
+     redistributing weights, document and verify the training-corpus license
+     terms (e.g., academic-only vs. commercial redistribution restrictions
+     for datasets such as LRS2, LRS3, VoxCeleb, or AVSpeech).
+   - `visema/unigram5000.model` and `visema/unigram5000_units.txt`:
+     SentencePiece unigram subword tokenizer (5,047 listed pieces). Verify
+     upstream tokenizer corpus provenance (commonly derived from Auto-AVSR /
+     LRS3 text transcripts) prior to redistributing weights or tokenizer files.
+   - `visema/20words_mean_face.npy`: 68x2 mean facial landmark template in
+     256-pixel coordinates used for affine mouth alignment. Verify upstream
+     origin (commonly distributed with Auto-AVSR / Lipreading-in-the-Wild
+     preprocessing pipelines) prior to redistribution.
+
+4. Runtime Dependencies (Installed Separately via pip / requirements-lock.txt)
+   - PyTorch (BSD-3-Clause)
+   - NumPy (BSD-3-Clause)
+   - PyAV / FFmpeg bindings (BSD-3-Clause; check bundled FFmpeg build flags)
+   - OpenCV (opencv-contrib-python, Apache-2.0)
+   - MediaPipe (Apache-2.0) — transitively requires jax, jaxlib, matplotlib,
+     numpy<2, protobuf<5, sounddevice, and sentencepiece
+   - SentencePiece (Apache-2.0)
+   - safetensors (Apache-2.0)
+
+================================================================================
+Non-Binding Responsible Use Guidelines
+================================================================================
+
+Please review our non-binding Ethical Use & Responsible AI Guidelines in
+ETHICS.md. Those guidelines do not modify or restrict the Apache-2.0 license.

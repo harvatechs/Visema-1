@@ -1,0 +1,1197 @@
+:root {
+  --bg: #0d0e10;
+  --paper: #151619;
+  --glass: #191a1e;
+  --field: #101113;
+  --line: #2b2c30;
+  --ink: #f3f2ee;
+  --muted: #a2a4ac;
+  --gold: #efc27c;
+  --mint: #84d6af;
+  --blue: #9db9e3;
+  --danger: #ff988f;
+  --mono: "IBM Plex Mono", monospace;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --gap: 20px;
+  --rim: clamp(20px, 2.7vw, 52px);
+  --head: 60px;
+  --inset: 22px;
+  --radius: 16px;
+  color-scheme: dark;
+  caret-color: var(--gold);
+  scrollbar-color: #484950 var(--paper);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+::selection {
+  background: #efc27c41;
+  color: var(--ink);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+.MuiButtonBase-root.Mui-focusVisible,
+.bars:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+button:not(:disabled):active,
+.MuiButtonBase-root:not(:disabled):active {
+  transform: scale(0.97);
+}
+button,
+.MuiButtonBase-root {
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.12s var(--ease) !important;
+}
+svg {
+  flex-shrink: 0;
+}
+.lucide {
+  stroke-width: 1.8;
+}
+body .MuiButton-root {
+  border-radius: 100px;
+  min-height: 40px;
+  letter-spacing: -0.01em;
+  padding-inline: 18px;
+}
+body .MuiButton-outlined {
+  border-color: #45464a;
+  color: var(--ink);
+}
+body .MuiButton-outlined:hover {
+  border-color: #85868a;
+  background: #ffffff08;
+}
+body .MuiIconButton-root {
+  color: var(--muted);
+  height: 40px;
+  width: 40px;
+}
+body .MuiIconButton-root:hover,
+body .MuiIconButton-root[aria-pressed="true"] {
+  color: var(--gold);
+}
+body .MuiIconButton-root.Mui-disabled {
+  color: #66676d;
+}
+.MuiIconButton-root svg {
+  width: 19px;
+  height: 19px;
+}
+body .MuiSwitch-root {
+  margin-right: -4px;
+}
+body .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background: var(--gold);
+  opacity: 1;
+}
+body .MuiSwitch-switchBase.Mui-checked {
+  color: #543816;
+}
+body .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb {
+  box-shadow: none;
+  transform: scale(0.8);
+}
+body .MuiSwitch-track {
+  border-radius: 10px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  text-wrap: balance;
+}
+h1,
+h2,
+h3 {
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-size: clamp(25px, 2vw, 32px);
+  line-height: 1.28;
+}
+h2 {
+  font-size: 21px;
+}
+p,
+.muted {
+  color: var(--muted);
+}
+.row,
+.bar,
+header,
+.brand,
+.system,
+.utilities,
+.actions,
+.tray,
+.toggle,
+.metrics,
+.metrics span,
+footer,
+footer button,
+.sheetHead,
+.wave,
+.wave span,
+.mute {
+  display: flex;
+  align-items: center;
+}
+.grow {
+  flex: 1;
+}
+.mono,
+.log,
+.metrics strong,
+.estimates {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 1920px;
+  margin: auto;
+}
+header {
+  min-height: 80px;
+  padding: 0 var(--rim);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  gap: 12px;
+  letter-spacing: -0.038em;
+  font-size: 22px;
+  font-weight: 610;
+  white-space: nowrap;
+}
+.brand img {
+  width: 40px;
+}
+.divide {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+  margin: 0 24px;
+}
+header .MuiButton-root.model {
+  height: 39px;
+  font-size: 14px;
+  gap: 10px;
+  color: var(--ink);
+  border-radius: 11px;
+  background: var(--glass);
+  border: 1px solid #323337;
+  padding: 0 13px;
+}
+header .MuiButton-root.model:hover {
+  background: #222327;
+}
+.model svg:first-child,
+.modelList li > svg:first-child,
+.sheet li > svg:first-child {
+  color: var(--gold);
+}
+.model svg:last-child {
+  color: var(--muted);
+}
+em {
+  font-style: normal;
+  font-weight: 530;
+  line-height: 1.7;
+  padding: 0 7px;
+  font-size: 12px;
+  border-radius: 6px;
+  color: var(--gold);
+  background: #efc27c18;
+}
+.modelList .MuiMenu-paper {
+  margin-top: 7px;
+  min-width: 237px;
+}
+body .MuiMenuItem-root {
+  gap: 10px;
+  font-size: 14px;
+  padding: 12px 16px;
+}
+.MuiMenuItem-root svg {
+  width: 18px;
+}
+body .MuiMenuItem-root.Mui-disabled {
+  opacity: 0.65;
+}
+.system {
+  font-size: 13px;
+  color: #c8c9cd;
+  gap: 10px;
+}
+.system i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px #84d6af10;
+}
+.offline i {
+  background: var(--danger);
+}
+.utilities {
+  gap: 5px;
+  margin-right: -8px;
+}
+.utilities svg {
+  width: 21px;
+  height: 21px;
+}
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 2.05fr) minmax(320px, 1fr);
+  grid-template-rows: minmax(clamp(485px, 57vh, 680px), 1fr) auto;
+  gap: var(--gap);
+  padding: 26px var(--rim) 0;
+}
+.panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.bar {
+  flex: none;
+  height: var(--head);
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  font-weight: 555;
+  border-bottom: 1px solid var(--line);
+  padding: 0 12px 0 var(--inset);
+}
+.bar > svg:first-child {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+  margin-right: 11px;
+}
+.stage {
+  position: relative;
+  background: var(--field);
+  isolation: isolate;
+}
+.stage:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(#ffffff17 0.75px, transparent 0.9px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 18%,
+    black 74%,
+    transparent
+  );
+}
+.stage.drag {
+  outline: 2px dashed var(--gold);
+  outline-offset: -7px;
+}
+.stageHead {
+  border-bottom: none;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+}
+.filename {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+.stageHead .replace {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.stage.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  min-height: 100dvh;
+  border: none;
+  border-radius: 0;
+}
+body:has(.expanded) {
+  overflow: hidden;
+}
+.intro,
+.empty,
+.progress {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.intro {
+  padding-bottom: 12px;
+  position: absolute;
+  inset: var(--head) 0 0;
+}
+.study {
+  display: block;
+  width: 100%;
+  height: clamp(185px, 29vh, 345px);
+  object-fit: contain;
+  pointer-events: none;
+  margin: -24px 0 12px;
+}
+.intro p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 9px 20px 23px;
+  letter-spacing: -0.012em;
+}
+.actions {
+  justify-content: center;
+  gap: 12px;
+}
+.actions .MuiButton-root {
+  height: 46px;
+  padding: 0 23px;
+  font-size: 14px;
+}
+.actions .MuiButton-root.primary {
+  font-weight: 625;
+}
+.actions .MuiButton-startIcon {
+  margin-left: -2px;
+}
+.primary .lucide {
+  stroke-width: 2;
+}
+.sample.MuiButton-root svg {
+  height: 16px;
+  width: 16px;
+}
+.limits {
+  margin-top: 18px;
+  color: #93959e;
+  font-size: 12px;
+}
+.limits b {
+  margin-inline: 5px;
+  color: #777980;
+}
+.empty {
+  padding: 24px;
+}
+.empty svg {
+  color: #777b84;
+  width: 62px;
+  height: 56px;
+  margin: 0 0 15px;
+}
+.empty svg.pending,
+.empty[role="alert"] svg {
+  color: var(--gold);
+}
+.empty h2 {
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.018em;
+}
+.empty p {
+  font-size: 14px;
+  max-width: 265px;
+  margin-top: 8px;
+  line-height: 1.62;
+}
+.empty button {
+  margin-top: 22px;
+}
+.tray {
+  height: 54px;
+  flex: none;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 var(--inset);
+}
+.toggle {
+  gap: 10px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.terminal {
+  grid-column: 1/-1;
+  background: #101113;
+}
+.terminal .bar {
+  background: var(--paper);
+  height: 52px;
+}
+.metrics {
+  gap: 25px;
+  font:
+    400 12px "Inter Variable",
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.metrics span {
+  gap: 7px;
+}
+.metrics svg {
+  width: 16px;
+  height: 16px;
+}
+.metrics strong {
+  font-weight: 400;
+  color: #e2e2e4;
+  min-width: 5ch;
+}
+.terminal .divide {
+  margin: 0 13px 0 21px;
+  height: 19px;
+}
+.terminal .MuiIconButton-root svg {
+  width: 17px;
+  height: 17px;
+}
+.logs {
+  height: clamp(124px, 15vh, 190px);
+  padding: 13px var(--inset);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.log {
+  font-size: 13px;
+  line-height: 1.95;
+  display: grid;
+  grid-template-columns: 10ch 9ch 1fr;
+  gap: 7px;
+  color: #c8c9d0;
+}
+.log time {
+  color: #8c8f99;
+}
+.log span:first-of-type {
+  text-transform: uppercase;
+}
+.log .system {
+  color: var(--blue);
+}
+.log .model {
+  color: var(--gold);
+}
+.log .ready {
+  color: var(--mint);
+}
+.log .error {
+  color: var(--danger);
+}
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 24px;
+  font: 20px var(--mono);
+  color: var(--gold);
+}
+.prompt i {
+  height: 14px;
+  width: 7px;
+  background: var(--gold);
+  opacity: 0.85;
+}
+footer {
+  height: 54px;
+  color: #95969f;
+  font-size: 12px;
+  padding: 0 var(--rim);
+}
+footer button {
+  gap: 7px;
+  padding: 0;
+  min-height: 42px;
+}
+footer button:hover {
+  color: var(--ink);
+}
+.progress {
+  padding-top: var(--head);
+  position: relative;
+  overflow: hidden;
+}
+.progress video {
+  position: absolute;
+  inset: var(--head) 0 0;
+  width: 100%;
+  height: calc(100% - var(--head));
+  object-fit: contain;
+  opacity: 0.65;
+}
+.progress:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, #111215 89%);
+  pointer-events: none;
+}
+.progress .study {
+  position: absolute;
+  top: 19%;
+}
+.progressInfo {
+  width: min(90%, 560px);
+  z-index: 1;
+  margin: auto 0 30px;
+  text-align: left;
+  font-size: 13px;
+}
+.progressInfo h2 {
+  font-size: 21px;
+}
+.progressInfo .MuiLinearProgress-root {
+  height: 6px;
+  border-radius: 6px;
+  margin: 16px 0 10px;
+}
+.estimates {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.progressInfo button {
+  margin-right: -12px;
+}
+.player {
+  position: absolute;
+  inset: var(--head) 0 0;
+  display: flex;
+  flex-direction: column;
+  background: #090a0b;
+}
+.film {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+  min-height: 0;
+}
+.film video,
+.film canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.film p {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000c;
+  color: white;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: clamp(14px, 1.3vw, 23px);
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+}
+.transport {
+  padding: 4px 14px 12px;
+  background: var(--paper);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+.transport .mono {
+  margin-left: 8px;
+}
+.mute {
+  gap: 6px;
+  padding-right: 12px;
+  font-size: 12px;
+}
+.wave {
+  gap: 18px;
+  padding: 0 10px;
+  height: 46px;
+}
+.wave span {
+  font-size: 12px;
+  gap: 7px;
+  color: var(--muted);
+}
+.bars {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  position: relative;
+  flex: 1;
+  height: 44px;
+}
+.bars b {
+  background: #927a57;
+  flex: 1;
+  border-radius: 4px;
+  max-width: 6px;
+}
+.bars b.past {
+  background: var(--gold);
+}
+.bars i {
+  position: absolute;
+  height: 100%;
+  background: var(--ink);
+  width: 2px;
+}
+.bars input {
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  height: 100%;
+  cursor: pointer;
+  margin: 0;
+}
+.cueList {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  height: 0;
+  overflow: auto;
+  padding: 10px;
+}
+.cueList button {
+  display: flex;
+  align-items: baseline;
+  text-align: left;
+  gap: 16px;
+  padding: 16px 12px;
+  width: 100%;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cueList button:hover {
+  background: #ffffff06;
+}
+.cueList button.active {
+  background: #efc27c12;
+}
+.cueList .mono {
+  font-size: 12px;
+  color: var(--muted);
+}
+.cueList .active .mono {
+  color: var(--gold);
+}
+.sheet {
+  padding: 20px 26px 28px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
+}
+.sheetHead {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.sheet .toggle {
+  justify-content: space-between;
+}
+.sheet p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-block: 12px;
+}
+.sheet h3 {
+  margin-top: 20px;
+  font-size: 16px;
+}
+.sheet .MuiButton-outlined {
+  width: 100%;
+  margin-top: 10px;
+  height: 48px;
+}
+.sheet .actions {
+  margin-top: 20px;
+  justify-content: end;
+}
+.grip {
+  width: 42px;
+  height: 4px;
+  background: #646569;
+  margin: 12px auto 0;
+  border-radius: 6px;
+  flex: none;
+}
+body .MuiDrawer-paper {
+  border-radius: 22px 22px 0 0;
+}
+body .MuiDialog-paper {
+  border-radius: 24px;
+}
+body .MuiSnackbarContent-root {
+  background: #323337;
+  color: var(--ink);
+}
+@media (max-height: 810px) and (min-width: 901px) {
+  :root {
+    --head: 52px;
+    --gap: 16px;
+  }
+  header {
+    min-height: 68px;
+  }
+  main {
+    padding-top: 18px;
+    grid-template-rows: minmax(430px, 1fr) auto;
+  }
+  .study {
+    height: clamp(173px, 26vh, 212px);
+    margin-bottom: 6px;
+  }
+  .intro p {
+    margin: 6px 12px 17px;
+  }
+  .limits {
+    margin-top: 13px;
+  }
+  .terminal .bar {
+    height: 46px;
+  }
+  .logs {
+    height: 114px;
+    padding-block: 10px;
+  }
+  .log {
+    line-height: 1.8;
+  }
+  footer {
+    height: 44px;
+  }
+}
+@media (max-width: 1020px) {
+  :root {
+    --gap: 15px;
+    --rim: 18px;
+    --inset: 17px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .metrics {
+    gap: 14px;
+  }
+  .divide {
+    margin-inline: 16px;
+  }
+}
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(485px, 58vh) 320px auto;
+    padding-top: 18px;
+  }
+  header {
+    min-height: 72px;
+  }
+  .system {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  header .MuiButton-root.model {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .metrics {
+    gap: 10px;
+  }
+  .metrics span {
+    gap: 5px;
+  }
+  .terminal .divide {
+    margin-inline: 8px;
+  }
+  .study {
+    height: 222px;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --head: 52px;
+    --rim: 14px;
+    --inset: 16px;
+    --gap: 14px;
+  }
+  header {
+    flex-wrap: wrap;
+    min-height: 108px;
+    padding-block: 9px;
+    gap: 0 8px;
+    align-content: center;
+  }
+  header .divide {
+    display: none;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 8px;
+  }
+  .brand img {
+    width: 32px;
+  }
+  header .MuiButton-root.model {
+    order: 4;
+    margin-right: auto;
+    margin-top: 5px;
+    min-height: 36px;
+    height: 36px;
+  }
+  header:after {
+    content: "";
+    order: 3;
+    flex-basis: 100%;
+  }
+  header .system {
+    order: 5;
+    margin-top: 5px;
+    margin-right: 5px;
+  }
+  .utilities {
+    gap: 0;
+  }
+  main {
+    padding-top: 14px;
+    grid-template-rows: minmax(440px, 55svh) 285px auto;
+  }
+  .study {
+    height: auto;
+    max-width: none;
+    width: min(148%, 730px);
+    max-height: 210px;
+    margin-top: -16px;
+    margin-bottom: 10px;
+  }
+  .intro p {
+    max-width: 290px;
+    margin: 9px 12px 22px;
+    line-height: 1.5;
+  }
+  .limits {
+    font-size: 11px;
+    margin-top: 16px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .actions .MuiButton-root {
+    padding-inline: 17px;
+    font-size: 13px;
+  }
+  .intro {
+    padding-bottom: 12px;
+  }
+  .bar {
+    padding-right: 6px;
+    font-size: 15px;
+  }
+  .bar > svg:first-child {
+    width: 19px;
+    margin-right: 9px;
+  }
+  body .MuiIconButton-root {
+    width: 44px;
+    height: 44px;
+  }
+  .terminal .bar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 52px;
+    padding-block: 3px;
+  }
+  .metrics {
+    order: 5;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    padding: 5px 10px 9px 0;
+    font-size: 11px;
+  }
+  .metrics svg,
+  .terminal .divide,
+  .mute {
+    display: none;
+  }
+  .log {
+    font-size: 11px;
+    grid-template-columns: 8.5ch 8.5ch 1fr;
+    gap: 4px;
+    line-height: 1.65;
+    margin: 6px 0;
+  }
+  .log .system {
+    font-size: 11px;
+  }
+  .logs {
+    height: 154px;
+    padding: 7px 12px;
+  }
+  footer {
+    font-size: 11px;
+    height: 54px;
+    gap: 6px;
+  }
+  .cueList button {
+    font-size: 14px;
+  }
+  .empty p {
+    font-size: 13px;
+  }
+  .empty h2 {
+    font-size: 16px;
+  }
+  .empty svg {
+    margin: 0 0 10px;
+    width: 48px;
+    height: 42px;
+  }
+  .empty {
+    padding: 14px;
+  }
+  .tray {
+    height: 48px;
+  }
+  .progressInfo {
+    font-size: 12px;
+  }
+  .progressInfo h2 {
+    font-size: 18px;
+  }
+  .estimates {
+    font-size: 11px;
+  }
+  .progressInfo {
+    margin-bottom: 14px;
+  }
+  .transport {
+    padding-inline: 4px;
+  }
+  .transport .mono {
+    font-size: 12px;
+    margin-left: 0;
+  }
+  .filename {
+    max-width: 45%;
+  }
+  .wave {
+    gap: 12px;
+  }
+  .sheet {
+    padding-inline: 22px;
+  }
+}
+@media (max-width: 375px) {
+  .actions .MuiButton-root {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .limits {
+    font-size: 10px;
+  }
+  .limits b {
+    margin: 0 2px;
+  }
+  footer {
+    font-size: 10px;
+  }
+  .metrics {
+    gap: 4px;
+    font-size: 10px;
+  }
+  .transport .MuiIconButton-root {
+    width: 40px;
+  }
+  .sheet .actions .MuiButton-root {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:active,
+  .MuiButtonBase-root:active {
+    transform: none !important;
+  }
+}
+.bars {
+  justify-content: space-between;
+}
+.bars b {
+  max-width: none;
+  border-radius: 2px;
+}
+.waveSwitch {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold);
+  min-height: 44px;
+  padding: 0;
+}
+.currentWord {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cueList button:disabled {
+  cursor: default;
+}
+.progress video {
+  filter: brightness(0.86);
+}
+@media (max-width: 720px) {
+  .bars {
+    gap: 0;
+  }
+  .bars b:nth-child(2n) {
+    display: none;
+  }
+  .bars b {
+    border-radius: 1px;
+  }
+  .bars b:nth-child(4n + 1) {
+    opacity: 0.7;
+  }
+}
+@media (max-height: 745px) and (min-width: 901px) {
+  main {
+    grid-template-rows: minmax(410px, 1fr) auto;
+  }
+  .study {
+    height: 174px;
+  }
+  .intro {
+    padding-bottom: 4px;
+  }
+}
+.scan {
+  position: absolute;
+  inset: var(--head) 0 0;
+  overflow: hidden;
+}
+.scan video {
+  inset: 0;
+  height: 100%;
+}
+.scan i {
+  position: absolute;
+  display: block;
+  top: 5%;
+  height: 10%;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, #efc27c12);
+  border-bottom: 1px solid #efc27c99;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 40%,
+    #000 60%,
+    transparent
+  );
+  animation: locate 2.4s ease-in-out infinite alternate;
+}
+@keyframes locate {
+  to {
+    transform: translateY(640%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan i {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .metrics .elapsed {
+    display: none;
+  }
+}
+@media (min-width: 901px) {
+  .cueList button {
+    padding-block: 18px;
+  }
+}
+@media (pointer: coarse) {
+  body .MuiIconButton-root {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  .transport .mono {
+    margin-left: 0;
+    letter-spacing: -0.03em;
+  }
+  .transport .MuiIconButton-root {
+    min-width: 40px;
+  }
+}
+@media (max-width: 720px) {
+  .progressInfo {
+    padding-block: 4px;
+  }
+  .progressInfo .row {
+    gap: 2px;
+  }
+}
+@media (min-width: 721px) and (max-width: 800px) {
+  .brand {
+    font-size: 19px;
+  }
+  .divide {
+    margin-inline: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .primary,
+  .sample,
+  .bar button {
+    border: 1px solid ButtonText;
+  }
+  .bars b {
+    background: CanvasText;
+  }
+}

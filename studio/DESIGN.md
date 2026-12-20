@@ -1,0 +1,3 @@
+# Direction contract
+
+Operate mode. A low-light editing desk keeps highlights in the video legible. Material 3 surfaces use warm graphite, pale text, a brass primary color and mint for service health. Inter for interface text, IBM Plex Mono for timestamps and metrics. Spacing follows 4px increments. The single illustrated focus is a geometric mouth study in the empty video viewport. A triangular eye is the studio mark. No decorative dashboard charts. The same viewport becomes video, landmark overlay and timeline. Captions stay alongside it and the console stays below. Gestures dismiss sheets, short press feedback confirms clicks and reduced motion suppresses travel.
