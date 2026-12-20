@@ -167,7 +167,7 @@ export const MODEL_CARD: ModelCardRow[] = [
   { field: 'License', value: 'Apache License 2.0 (source code), non-binding ethics guidelines', status: 'verified' },
   {
     field: 'Training corpus',
-    value: 'Pending documentation. Verify upstream corpus license terms before redistributing weights.',
+    value: 'Documentation pending. Verify upstream corpus license terms before redistributing weights.',
     status: 'pending',
   },
   {
@@ -191,10 +191,9 @@ export const QUICKSTART_TABS: QuickstartTab[] = [
     id: 'exe',
     label: 'Windows App',
     caption:
-      'Standalone Visema-Studio.exe bundles the web desk, Visema-1.safetensors weights, tokenizer, landmark template, Python runtime, and FFmpeg.',
+      'Download Visema-Studio.exe from the release page and open it on Windows. The app includes the model weights, tokenizer, landmark template, Python and FFmpeg.',
     language: 'powershell',
-    code: `# Verify checksums after placing assets in $env:VISEMA_HOME
-Get-FileHash -Algorithm SHA256 \`
+    code: `Get-FileHash -Algorithm SHA256 -Path \`
   Visema-1.safetensors, \`
   visema\\unigram5000_units.txt, \`
   visema\\unigram5000.model, \`
@@ -203,17 +202,20 @@ Get-FileHash -Algorithm SHA256 \`
   {
     id: 'cli',
     label: 'CLI',
-    caption: 'Install the Python 3.11 package, point VISEMA_HOME to your verified assets, and transcribe silent video.',
+    caption: 'Place the runtime assets in ~/.visema. Run these commands in Bash with Python 3.11 and Git installed. Replace the sample filenames with your own videos.',
     language: 'sh',
-    code: `python -m venv .venv
+    code: `git clone https://github.com/harvatechs/Visema-1.git
+cd Visema-1
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
 python -m pip install .
 
-export VISEMA_HOME="/path/to/visema-assets"
+export VISEMA_HOME="$HOME/.visema"
 
 visema speaker.mp4 --json
 visema mouth_crop.mp4 --cropped --beam 8
-visema speaker.mp4 --fusion --json`,
+`,
   },
   {
     id: 'python',
@@ -239,3 +241,4 @@ visema-dataset adapt training.jsonl --output adapted.safetensors --epochs 3 --lr
 visema-dataset evaluate evaluation.jsonl --weights adapted.safetensors`,
   },
 ];
+

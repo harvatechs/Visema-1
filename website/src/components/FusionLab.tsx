@@ -8,9 +8,9 @@ interface CandidateDemo {
 }
 
 const DEMO_CANDIDATES: CandidateDemo[] = [
-  { id: 'a', hypothesis: 'READ THE SILENT FRAME', primaryLogP: -0.42, secondaryLogP: -0.78 },
-  { id: 'b', hypothesis: 'LEAD THE SILENT FRAME', primaryLogP: -0.61, secondaryLogP: -0.34 },
-  { id: 'c', hypothesis: 'READ THIS SILENT NAME', primaryLogP: -0.94, secondaryLogP: -0.89 },
+  { id: 'a', hypothesis: 'PLEASE SEND THE FILE', primaryLogP: -0.42, secondaryLogP: -0.78 },
+  { id: 'b', hypothesis: 'PLEASE SEND THE MAIL', primaryLogP: -0.61, secondaryLogP: -0.34 },
+  { id: 'c', hypothesis: 'PLEASE SEND THE BILL', primaryLogP: -0.94, secondaryLogP: -0.89 },
 ];
 
 export function FusionLab() {
@@ -55,10 +55,7 @@ export function FusionLab() {
         </div>
 
         <p className="fusion-note">
-          Interactive formula visualizer showing how <code>visema.fusion.Fusion</code> combines mean
-          token log probabilities across two checkpoints or a custom decoder plugin (
-          <code>VISEMA_PLUGIN</code>). The log-prob values shown here are illustrative inputs to
-          demonstrate ranking shifts, not published model benchmark scores.
+          Each score is the mean log probability per token. A higher score wins. These example values illustrate the calculation and do not measure model accuracy.
         </p>
       </div>
 
@@ -92,3 +89,4 @@ export function FusionLab() {
     </div>
   );
 }
+

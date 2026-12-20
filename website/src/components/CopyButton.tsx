@@ -1,41 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Icon } from './Icon';
+import { pulse } from './Sheet';
 
-interface CopyButtonProps {
-  value: string;
-  label?: string;
-}
+export function CopyButton({ value, label }: { value: string; label: string }) {
+  const [message, setMessage] = useState('');
+  useEffect(() => {
+    const timer = setTimeout(() => setMessage(''), 2200);
+    return () => clearTimeout(timer);
+  }, [message, value]);
 
-export function CopyButton({ value, label = 'Copy' }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
+  async function copy() {
     try {
       await navigator.clipboard.writeText(value);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setMessage('Copied');
+      pulse();
     } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = value;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setMessage('Copy failed. Select text manually.');
     }
-  };
-
-  return (
-    <button
-      type="button"
-      className={`copy-btn ${copied ? 'is-copied' : ''}`}
-      onClick={handleCopy}
-      aria-label={copied ? 'Copied to clipboard' : `${label} to clipboard`}
-    >
-      {copied ? 'Copied' : label}
-    </button>
-  );
+  }
+  return <button className="copy" onClick={copy}><Icon name="copy" /><span role="status">{message || label}</span></button>;
 }

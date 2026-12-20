@@ -1,19 +1,11 @@
+import { selectTab } from './tabs';
+import { Icon } from './Icon';
 import { useState } from 'react';
 import { PIPELINE_STAGES } from '../content/model';
 
 export function PipelineExplorer() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = PIPELINE_STAGES[activeIndex];
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      setActiveIndex((index + 1) % PIPELINE_STAGES.length);
-    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      setActiveIndex((index - 1 + PIPELINE_STAGES.length) % PIPELINE_STAGES.length);
-    }
-  };
 
   return (
     <div>
@@ -32,17 +24,14 @@ export function PipelineExplorer() {
                 role="tab"
                 id={`stage-tab-${stage.id}`}
                 aria-selected={selected}
-                aria-controls={`stage-panel-${stage.id}`}
+                aria-controls="stage-panel"
                 tabIndex={selected ? 0 : -1}
                 className="pipeline-tab"
                 onClick={() => setActiveIndex(index)}
-                onKeyDown={(e) => handleKeyDown(e, index)}
+                onKeyDown={selectTab}
               >
-                <span className="pipeline-step">{stage.step}</span>
-                <span>
-                  <span className="pipeline-tab-name">{stage.label}</span>
-                  <span className="pipeline-tab-shape">{stage.outputShape}</span>
-                </span>
+                <span className="pipeline-step">0{stage.step}</span>
+                <span>{stage.shortLabel}</span>
               </button>
             );
           })}
@@ -50,7 +39,7 @@ export function PipelineExplorer() {
 
         <div
           role="tabpanel"
-          id={`stage-panel-${active.id}`}
+          id="stage-panel" tabIndex={0}
           aria-labelledby={`stage-tab-${active.id}`}
           className="pipeline-detail"
         >
@@ -64,7 +53,7 @@ export function PipelineExplorer() {
             <div className="tensor-flow" aria-label="Tensor shape transformation">
               <span className="tensor-node">{active.inputShape}</span>
               <span className="tensor-arrow" aria-hidden="true">
-                /
+                <Icon name="arrow" />
               </span>
               <span className="tensor-node-out">{active.outputShape}</span>
             </div>
@@ -88,3 +77,4 @@ export function PipelineExplorer() {
     </div>
   );
 }
+
