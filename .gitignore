@@ -25,5 +25,7 @@ build/
 *.key
 weights/
 data/
-assets/
+/assets/
+website/node_modules/
+website/dist/
 .cache/

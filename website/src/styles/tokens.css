@@ -1,0 +1,59 @@
+:root {
+  /* Core palette — Obsidian + Brass Eye + Matrix Mint + Crimson echo */
+  --bg: #070908;
+  --surface: #0c100e;
+  --surface-elevated: #111613;
+  --surface-code: #090d0b;
+
+  --ink: #eef1ed;
+  --ink-secondary: #a8b2ab;
+  --ink-muted: #78847c;
+
+  --brass: #f3c474;
+  --brass-soft: #e0ad55;
+  --brass-wash: rgba(243, 196, 116, 0.09);
+
+  --mint: #3ee6a8;
+  --mint-soft: #26b882;
+  --mint-wash: rgba(62, 230, 168, 0.08);
+
+  --crimson: #c93b63;
+  --crimson-wash: rgba(201, 59, 99, 0.1);
+
+  --line: rgba(243, 196, 116, 0.16);
+  --line-subtle: rgba(238, 241, 237, 0.09);
+  --line-mint: rgba(62, 230, 168, 0.28);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii — disciplined 3-value scale */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Spacing & layout */
+  --container-max: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-gap: clamp(4.5rem, 9vw, 8rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-base: 260ms;
+  --dur-slow: 520ms;
+
+  /* Shadows */
+  --shadow-float: 0 20px 56px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
