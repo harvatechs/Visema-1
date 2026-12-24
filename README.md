@@ -46,6 +46,33 @@ Visema-1 is a ~250.4M-parameter (`250,383,410`) end-to-end visual speech recogni
 
 ---
 
+## Inside Visema Studio
+
+<div align="center">
+
+<a href="https://github.com/harvatechs/Visema-1/raw/main/website/public/assets/screenshots/studio-demo.mp4">
+  <img src="website/public/assets/screenshots/studio-result.png" alt="Watch Visema Studio End-to-End Demo Video" width="840" />
+</a>
+
+<p>
+  <a href="https://github.com/harvatechs/Visema-1/raw/main/website/public/assets/screenshots/studio-demo.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%20Watch_Full_Demo-MP4_(1.85_MB)-F59E0B?style=for-the-badge" alt="Watch Full Demo MP4" /></a>
+  <a href="https://huggingface.co/harvadeeplabs/Visema-1"><img src="https://img.shields.io/badge/Stream_on-Hugging_Face-FFD21E?style=for-the-badge" alt="Stream on Hugging Face" /></a>
+</p>
+
+<sub>End-to-end screen recording processing a silent 30-second clip offline on CPU (<code>750/750</code> frames tracked, 71 words decoded).</sub>
+
+</div>
+
+| Local Workspace | Lip Tracking & Transcript |
+| :---: | :---: |
+| <img src="website/public/assets/screenshots/studio-home.png" alt="Visema Studio Workspace" width="420" /> | <img src="website/public/assets/screenshots/studio-result.png" alt="Lip Landmark Tracking and Transcript" width="420" /> |
+
+| Processing Pipeline | Synchronized Playback |
+| :---: | :---: |
+| <img src="website/public/assets/screenshots/studio-processing.png" alt="Visema Studio Processing" width="420" /> | <img src="website/public/assets/screenshots/studio-playback.png" alt="Synchronized Playback and Captions" width="420" /> |
+
+---
+
 ## Key Capabilities
 
 - **End-to-End Visual Speech Pipeline**: Combines a 3D/2D ResNet visual frontend, a 12-block Conformer encoder (`d=768`, `12` heads), and a hybrid Transformer decoder + CTC prefix scorer (`5,049` subword vocabulary).
