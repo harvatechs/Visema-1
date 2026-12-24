@@ -120,7 +120,19 @@ dialog pre { white-space: pre-wrap; padding-inline: 0 }
   .primary:hover { color: var(--bg); background: var(--brass-soft); border-color: var(--brass-soft) }
 }
 :where(button,a,summary):active { transform: scale(.97); opacity: .8 }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); margin-top: 1.5rem }
+.shot { margin: 0; background: var(--surface); border: var(--rule); border-radius: var(--radius-md); overflow: hidden }
+.shot img { display: block; width: 100%; height: auto; border-bottom: var(--rule) }
+.shot figcaption { padding: 1.125rem 1.25rem }
+.shot h3 { font-size: 1.0625rem; margin-bottom: .35rem; color: var(--ink) }
+.shot p { font-size: var(--small) }
+.hf { border-color: color-mix(in srgb, var(--brass) 55%, transparent); color: var(--brass) }
+.hf svg:last-child { width: 16px; color: var(--ink-secondary) }
+.status-tag { display: block; margin-top: .25rem; font: 400 .75rem/1.4 var(--font-mono); color: var(--mint); text-transform: uppercase; letter-spacing: .06em }
+.beta-notice { margin-top: 1.5rem; padding: 1.125rem 1.375rem; background: var(--brass-wash); border-left: 3px solid var(--brass); border-radius: var(--radius-sm); color: var(--ink-secondary); font-size: var(--small); line-height: 1.6 }
+.beta-notice strong { color: var(--ink) }
 @media (max-width: 960px) {
+  .gallery { grid-template-columns: 1fr }
   .bar nav { display: none }
   .menu { display: flex }
   .github { margin-left: auto }

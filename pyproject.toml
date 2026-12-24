@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Visema-1 open-source visual speech recognition, decoding, evaluation, and adaptation"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
-authors = [{name = "Asimov Super Intelligence Lab", email = "helloharva@zohomail.in"}]
+authors = [{name = "Asimov Super Intelligence Lab", email = "heyharva@gmail.com"}]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["visual-speech-recognition", "lip-reading", "conformer", "ctc", "pytorch"]

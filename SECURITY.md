@@ -4,7 +4,7 @@
 
 If you discover a security issue in Visema-1, please report it responsibly rather than opening a public issue:
 
-- Report vulnerabilities privately using the repository's **Security Advisories** tab (`Security → Advisories → Report a vulnerability`) or by emailing **Asimov Super Intelligence Lab** at `helloharva@zohomail.in`.
+- Report vulnerabilities privately using the repository's **Security Advisories** tab (`Security → Advisories → Report a vulnerability`) or by emailing **Asimov Super Intelligence Lab** at `heyharva@gmail.com`.
 - Include a clear description of the issue, reproduction steps, affected versions, and potential impact.
 - We aim to acknowledge reports within 72 hours and provide a remediation timeline once verified.
 

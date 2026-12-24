@@ -8,9 +8,38 @@ import { Icon } from './components/Icon';
 import { LINKS, MODEL_CARD, RUNTIME_ASSETS, QUICKSTART_TABS } from './content/model';
 
 const navigation = [
-  ['pipeline', 'Architecture'], ['fusion', 'Late fusion'], ['assets', 'Model card'],
-  ['quickstart', 'Quickstart'], ['ethics', 'Ethics']
+  ['studio', 'Studio'], ['pipeline', 'Architecture'], ['fusion', 'Late fusion'],
+  ['assets', 'Model card'], ['quickstart', 'Quickstart'], ['roadmap', 'Roadmap']
 ];
+const screenshots = [
+  {
+    src: './assets/screenshots/studio-home.png',
+    title: 'Local Studio Workspace',
+    caption: 'Drop a video or load the bundled sample clip with live system metrics and zero cloud uploads.',
+  },
+  {
+    src: './assets/screenshots/studio-processing.png',
+    title: 'Frame-by-Frame Processing',
+    caption: 'Real-time progress, elapsed timer, ETA, and terminal logs while preparing muted 25 fps input.',
+  },
+  {
+    src: './assets/screenshots/studio-result.png',
+    title: 'Lip Landmark Tracking & Transcript',
+    caption: 'Overlayed mouth ROI contours, lip-motion waveform, and timestamped subword output.',
+  },
+  {
+    src: './assets/screenshots/studio-playback.png',
+    title: 'Synchronized Playback & Captions',
+    caption: 'Word-level highlighting aligned with muted video playback and instant copy or SRT export.',
+  },
+];
+const roadmapItems = [
+  ['Visema-1 (Public Beta)', 'Released', 'Open-source 250.4M-parameter VSR model, Visema Studio WebUI, and standalone Visema-Studio.exe for research and education.'],
+  ['Visema-1.5 (Stable)', 'Upcoming', 'Next-generation stable release targeting 87%–94% accuracy (internal benchmarks) with the complete training dataset.'],
+  ['VisemaWare', 'In Development', 'Open hardware specs wearable designed to help people with hearing impairment follow speech through real-time visual captions.'],
+  ['Lie Detection Algorithm', 'Research', 'Experimental non-neural model exploring statistical and kinematic lip-motion analysis.'],
+  ['Distance Amplifier', 'Research', 'Experimental optical and algorithmic module to enhance low-resolution, long-range mouth capture.'],
+] as const;
 const facts = [
   ['chip', 'Parameters', '250.4M'], ['frame', 'Frame rate', '25 fps'],
   ['layers', 'Vocabulary', '5,049 tokens'], ['lock', 'Processing', '100% local']
@@ -47,6 +76,9 @@ export default function App() {
             <div className="actions">
               <a className="button primary" href="#quickstart">Get started <Icon name="arrow" /></a>
               <a className="button" href={LINKS.release}><Icon name="download" />Download v1.0.0</a>
+              <a className="button hf" href={LINKS.huggingface} target="_blank" rel="noreferrer">
+                <Icon name="spark" />Hugging Face<Icon name="external" />
+              </a>
             </div>
           </div>
           <img className="art" fetchPriority="high" width="1254" height="1254" alt="" src="./assets/providence.webp" />
@@ -59,6 +91,21 @@ export default function App() {
           </div>)}
         </dl>
       </div>
+      <section id="studio" className="chapter wrap">
+        <h2>Inside Visema Studio</h2>
+        <p>Real captures from the standalone Windows desktop app running completely offline on CPU.</p>
+        <div className="gallery">
+          {screenshots.map(shot => (
+            <figure className="shot" key={shot.src}>
+              <img src={shot.src} alt={shot.title} loading="lazy" />
+              <figcaption>
+                <h3>{shot.title}</h3>
+                <p>{shot.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
       <section id="pipeline" className="chapter wrap">
         <h2>From frames to text</h2>
         <p>Follow a video through the five stages of Visema-1. Select a stage to inspect its inputs, outputs and settings.</p>
@@ -92,6 +139,16 @@ export default function App() {
         <p>Choose the standalone Windows app or install the package with Python 3.11.</p>
         <QuickstartPanel />
       </section>
+      <section id="roadmap" className="chapter wrap">
+        <h2>Roadmap</h2>
+        <p>Visema-1 is part of a broader open research effort in assistive visual speech technology.</p>
+        <dl className="specs">{roadmapItems.map(([title, status, detail]) => <div key={title}>
+          <dt>{title}<span className="status-tag">{status}</span></dt><dd>{detail}</dd>
+        </div>)}</dl>
+        <div className="beta-notice" role="note">
+          <strong>Public Beta Notice:</strong> Visema-1 is currently in Public Beta to help researchers understand the underlying logic and decoding algorithm rather than for commercial use. Our next stable release, <strong>Visema-1.5</strong> (targeting 87%–94% accuracy on internal benchmarks), will launch soon with the complete training dataset.
+        </div>
+      </section>
       <section id="ethics" className="chapter wrap">
         <h2>Responsible use</h2>
         <p>Get the speaker’s consent and have a person review each transcript. Avoid covert surveillance, impersonation, harassment and high-stakes decisions based on predictions.</p>
@@ -105,7 +162,9 @@ export default function App() {
     </main>
     <footer><div className="wrap">
       <div><Brand /><p>Asimov Super Intelligence Lab</p></div>
-      <nav aria-label="Resources">{(['architecture','assets','fusion','reproducing','privacy','security','license'] as const)
+      <nav aria-label="Resources">
+        <a href={LINKS.huggingface} target="_blank" rel="noreferrer">Hugging Face</a>
+        {(['architecture','assets','fusion','reproducing','privacy','security','license'] as const)
         .map(key => <a href={LINKS[key]} key={key}>{key === 'license' ? 'Apache-2.0' : key}</a>)}
         <a href="./assets/visema-1-banner.png">Artwork</a>
       </nav>

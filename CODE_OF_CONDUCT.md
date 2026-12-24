@@ -35,7 +35,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the Asimov Super Intelligence Lab project maintainers at `helloharva@zohomail.in` or via the repository's private security/maintainer reporting channel. All complaints will be reviewed and investigated promptly and fairly. Maintainers are obligated to respect the privacy and security of the reporter of any incident.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the Asimov Super Intelligence Lab project maintainers at `heyharva@gmail.com` or via the repository's private security/maintainer reporting channel. All complaints will be reviewed and investigated promptly and fairly. Maintainers are obligated to respect the privacy and security of the reporter of any incident.
 
 ## Attribution
 

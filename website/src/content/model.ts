@@ -25,6 +25,7 @@ export interface ModelCardRow {
 
 export const LINKS = {
   repo: 'https://github.com/harvatechs/Visema-1',
+  huggingface: 'https://huggingface.co/harvadeeplabs/Visema-1',
   release: 'https://github.com/harvatechs/Visema-1/releases/tag/v1.0.0',
   license: 'https://github.com/harvatechs/Visema-1/blob/main/LICENSE',
   ethics: 'https://github.com/harvatechs/Visema-1/blob/main/ETHICS.md',
@@ -34,7 +35,7 @@ export const LINKS = {
   assets: 'https://github.com/harvatechs/Visema-1/blob/main/docs/assets.md',
   fusion: 'https://github.com/harvatechs/Visema-1/blob/main/docs/fusion.md',
   reproducing: 'https://github.com/harvatechs/Visema-1/blob/main/docs/reproducing.md',
-  contactEmail: 'helloharva@zohomail.in',
+  contactEmail: 'heyharva@gmail.com',
 } as const;
 
 export const PIPELINE_STAGES: PipelineStage[] = [
@@ -175,7 +176,7 @@ export const MODEL_CARD: ModelCardRow[] = [
     value: 'Not yet published. Run visema-dataset evaluate on your speaker-disjoint manifest.',
     status: 'pending',
   },
-  { field: 'Maintainer', value: 'Asimov Super Intelligence Lab · helloharva@zohomail.in', status: 'verified' },
+  { field: 'Maintainer', value: 'Asimov Super Intelligence Lab · heyharva@gmail.com', status: 'verified' },
 ];
 
 export interface QuickstartTab {

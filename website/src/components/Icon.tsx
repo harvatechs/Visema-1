@@ -9,6 +9,7 @@ const paths = {
   menu: 'M3 8h18M3 16h18',
   close: 'M5 5l14 14M5 19 19 5',
   copy: 'M9 9h11v12H9zM5 15H3V3h11v2',
+  spark: 'M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z',
 };
 
 export function Icon({ name }: { name: keyof typeof paths | 'github' }) {
