@@ -36,6 +36,7 @@ const screenshots = [
 const roadmapItems = [
   ['Visema-1 (Public Beta)', 'Released', 'Open-source 250.4M-parameter VSR model, Visema Studio WebUI, and standalone Visema-Studio.exe for research and education.'],
   ['Visema-1.5 (Stable)', 'Upcoming', 'Next-generation stable release targeting 87%–94% accuracy (internal benchmarks) with the complete training dataset.'],
+  ['Visema-Live', 'In Development', 'Real-time, absolute-latency visual speech recognition model engineered for live captioning and streaming edge inference.'],
   ['VisemaWare', 'In Development', 'Open hardware specs wearable designed to help people with hearing impairment follow speech through real-time visual captions.'],
   ['Lie Detection Algorithm', 'Research', 'Experimental non-neural model exploring statistical and kinematic lip-motion analysis.'],
   ['Distance Amplifier', 'Research', 'Experimental optical and algorithmic module to enhance low-resolution, long-range mouth capture.'],
@@ -93,7 +94,13 @@ export default function App() {
       </div>
       <section id="studio" className="chapter wrap">
         <h2>Inside Visema Studio</h2>
-        <p>Real captures from the standalone Windows desktop app running completely offline on CPU.</p>
+        <p>Real end-to-end screen recording and captures from Visema Studio processing a silent 30-second video clip offline on CPU.</p>
+        <figure className="demo-video">
+          <video controls muted playsInline preload="metadata" poster="./assets/screenshots/studio-result.png">
+            <source src="./assets/screenshots/studio-demo.mp4" type="video/mp4" />
+          </video>
+          <figcaption>End-to-end workflow: video upload, frame-by-frame lip tracking, CTC/Attention decoding, and synchronized caption playback.</figcaption>
+        </figure>
         <div className="gallery">
           {screenshots.map(shot => (
             <figure className="shot" key={shot.src}>

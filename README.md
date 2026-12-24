@@ -200,6 +200,7 @@ We are actively evolving Visema from a research release into an open assistive-t
 |---|---|---|
 | **Visema-1 (Public Beta)** | Released | Open-source VSR pipeline, `250.4M`-parameter Conformer/Transformer model, Visema Studio WebUI, and standalone `Visema-Studio.exe`. |
 | **Visema-1.5 (Stable Release)** | Upcoming | Next-generation stable model targeting **87%–94% accuracy** (internal benchmarks), accompanied by the full training dataset, reproducible training recipes, and expanded evaluations. |
+| **Visema-Live** | In Development | Real-time, ultra-low-latency (*absolute latency*) visual speech recognition model engineered for live captioning and streaming edge inference. |
 | **VisemaWare (Open Hardware)** | In Development | An open, easy-to-use smart glasses / specs wearable designed to assist individuals with hearing impairment through real-time visual speech captioning. |
 | **Lie Detection Algorithm** | Experimental Research | Research-based exclusive experiment exploring a **non-neural** statistical/kinematic model for micro-expression and lip-motion analysis. |
 | **Distance Amplifier** | Experimental Research | Optical and algorithmic research module for enhancing low-resolution, long-range facial and lip-region capture prior to alignment. |

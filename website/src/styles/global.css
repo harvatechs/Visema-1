@@ -120,6 +120,9 @@ dialog pre { white-space: pre-wrap; padding-inline: 0 }
   .primary:hover { color: var(--bg); background: var(--brass-soft); border-color: var(--brass-soft) }
 }
 :where(button,a,summary):active { transform: scale(.97); opacity: .8 }
+.demo-video { margin: 1.5rem 0 0; background: var(--surface); border: var(--rule); border-radius: var(--radius-md); overflow: hidden }
+.demo-video video { display: block; width: 100%; height: auto; background: #000; border-bottom: var(--rule) }
+.demo-video figcaption { padding: .9rem 1.25rem; font-size: var(--small); color: var(--ink-secondary) }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); margin-top: 1.5rem }
 .shot { margin: 0; background: var(--surface); border: var(--rule); border-radius: var(--radius-md); overflow: hidden }
 .shot img { display: block; width: 100%; height: auto; border-bottom: var(--rule) }
