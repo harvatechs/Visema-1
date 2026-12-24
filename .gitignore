@@ -17,6 +17,7 @@ build/
 *.mp4
 !website/public/assets/screenshots/studio-demo.mp4
 *.gif
+!website/public/assets/screenshots/studio-demo.gif
 *.parquet
 *.jsonl
 *.wav
