@@ -51,7 +51,7 @@ Visema-1 is a ~250.4M-parameter (`250,383,410`) end-to-end visual speech recogni
 <div align="center">
 
 <a href="https://github.com/harvatechs/Visema-1/raw/main/website/public/assets/screenshots/studio-demo.mp4">
-  <img src="website/public/assets/screenshots/studio-result.png" alt="Watch Visema Studio End-to-End Demo Video" width="840" />
+  <img src="website/public/assets/screenshots/studio-demo.gif" alt="Visema Studio End-to-End Auto-Playing Demo" width="840" />
 </a>
 
 <p>
@@ -59,7 +59,7 @@ Visema-1 is a ~250.4M-parameter (`250,383,410`) end-to-end visual speech recogni
   <a href="https://huggingface.co/harvadeeplabs/Visema-1"><img src="https://img.shields.io/badge/Stream_on-Hugging_Face-FFD21E?style=for-the-badge" alt="Stream on Hugging Face" /></a>
 </p>
 
-<sub>End-to-end screen recording processing a silent 30-second clip offline on CPU (<code>750/750</code> frames tracked, 71 words decoded).</sub>
+<sub>Trimmed end-to-end demo (no waiting/loading): upload → processing → <code>750/750</code> frames tracked → 71 words decoded → synchronized captions.</sub>
 
 </div>
 
