@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CopyButton } from './components/CopyButton';
 import { FusionLab } from './components/FusionLab';
+import { MediaKitPage } from './components/MediaKitPage';
 import { PipelineExplorer } from './components/PipelineExplorer';
 import { QuickstartPanel } from './components/QuickstartPanel';
 import { Sheet } from './components/Sheet';
 import { Icon } from './components/Icon';
 import { LINKS, MODEL_CARD, RUNTIME_ASSETS, QUICKSTART_TABS } from './content/model';
+
+const MEDIA_KIT_HASH = '#/media-kit';
 
 const navigation = [
   ['studio', 'Studio'], ['pipeline', 'Architecture'], ['fusion', 'Late fusion'],
@@ -46,19 +49,77 @@ const facts = [
   ['layers', 'Vocabulary', '5,049 tokens'], ['lock', 'Processing', '100% local']
 ] as const;
 
-function Brand() {
-  return <a className="brand" href="#top"><img src="./assets/mark.svg" width="38" height="36" alt="" />Visema-1</a>;
+function Brand({ onClick }: { onClick?: () => void }) {
+  return <a className="brand" href="#top" onClick={onClick}><img src="./assets/mark.svg" width="38" height="36" alt="" />Visema-1</a>;
 }
 
 export default function App() {
   const [sheet, setSheet] = useState<'menu' | 'verify' | null>(null);
-  const links = navigation.map(([id, name]) =>
-    <a key={id} href={'#' + id} onClick={() => setSheet(null)}>{name}</a>);
+  const [page, setPage] = useState<'home' | 'media-kit'>(() =>
+    window.location.hash === MEDIA_KIT_HASH ? 'media-kit' : 'home'
+  );
+
+  useEffect(() => {
+    function syncRoute() {
+      const next = window.location.hash === MEDIA_KIT_HASH ? 'media-kit' : 'home';
+      setPage(next);
+      if (next === 'media-kit') window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, []);
+
+  function openMediaKit() {
+    setSheet(null);
+    if (window.location.hash !== MEDIA_KIT_HASH) {
+      window.location.hash = MEDIA_KIT_HASH;
+    } else {
+      setPage('media-kit');
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function goHome(targetId?: string) {
+    setSheet(null);
+    setPage('home');
+    if (targetId && targetId !== 'top') {
+      window.location.hash = '#' + targetId;
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView();
+      });
+    } else {
+      window.location.hash = '#top';
+      window.scrollTo(0, 0);
+    }
+  }
+
+  const links = <>
+    {navigation.map(([id, name]) =>
+      <a key={id} href={'#' + id} onClick={e => {
+        if (page === 'media-kit') {
+          e.preventDefault();
+          goHome(id);
+        } else {
+          setSheet(null);
+        }
+      }}>{name}</a>)}
+    <a
+      href={MEDIA_KIT_HASH}
+      className={page === 'media-kit' ? 'nav-active' : undefined}
+      aria-current={page === 'media-kit' ? 'page' : undefined}
+      onClick={e => {
+        e.preventDefault();
+        openMediaKit();
+      }}
+    >
+      Media Kit
+    </a>
+  </>;
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header id="top">
       <div className="wrap bar">
-        <Brand />
+        <Brand onClick={() => goHome('top')} />
         <nav aria-label="Main">{links}</nav>
         <a className="button github" href={LINKS.repo} target="_blank" rel="noreferrer">
           <Icon name="github" />GitHub<Icon name="external" />
@@ -69,6 +130,10 @@ export default function App() {
       </div>
     </header>
     <main id="main">
+      {page === 'media-kit' ? (
+        <MediaKitPage onBack={() => goHome('top')} />
+      ) : (
+        <>
       <section className="hero">
         <div className="wrap intro">
           <div className="pitch">
@@ -166,10 +231,13 @@ export default function App() {
         </dl>
         <a href={LINKS.ethics}>Read the responsible use guidelines <Icon name="external" /></a>
       </section>
+        </>
+      )}
     </main>
     <footer><div className="wrap">
-      <div><Brand /><p>Asimov Super Intelligence Lab</p></div>
+      <div><Brand onClick={() => goHome('top')} /><p>Asimov Super Intelligence Lab</p></div>
       <nav aria-label="Resources">
+        <a href={MEDIA_KIT_HASH} onClick={e => { e.preventDefault(); openMediaKit(); }}>Media Kit</a>
         <a href={LINKS.huggingface} target="_blank" rel="noreferrer">Hugging Face</a>
         {(['architecture','assets','fusion','reproducing','privacy','security','license'] as const)
         .map(key => <a href={LINKS[key]} key={key}>{key === 'license' ? 'Apache-2.0' : key}</a>)}
